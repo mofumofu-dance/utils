@@ -1,0 +1,17 @@
+@page { size: A4; margin: 12mm; }
+body{background:#fff;font-size:10.5pt;color:#000}
+.topbar,.nav,.tabs,.legend-st,.toolbar-inline,#errors,.empty,#q-count{display:none !important}
+.layout{display:block}.main{padding:0}
+.pane{display:block !important;break-inside:auto;page-break-after:auto;margin-bottom:10mm}
+.print-h{display:block;font-size:14pt;border-bottom:2px solid #333;margin:8mm 0 3mm;padding-bottom:1mm;break-after:avoid}
+h2,h3{break-after:avoid}
+.tw{overflow:visible;border-color:#999}
+table{font-size:8.5pt}
+th{position:static;background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr{break-inside:avoid}
+tr.hide{display:none !important}
+.badge,.prio,.bar-in,.fc,.chip,.nd rect{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.svgw{break-inside:avoid}
+a{color:#000;text-decoration:none}
+details > *{display:block}
+.det[open], .det{break-inside:avoid}

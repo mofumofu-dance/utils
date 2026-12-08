@@ -1,0 +1,1686 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-07T18:00:00+09:00",
+  "environment": {
+    "name": "サンプル環境",
+    "domain": "example.cybozu.com"
+  },
+  "apps": [
+    {
+      "app": {
+        "appId": "5",
+        "code": "CUST",
+        "name": "顧客マスタ",
+        "description": "顧客の基本情報（マスタ）",
+        "createdAt": "2023-04-01T00:00:00Z",
+        "creator": {
+          "code": "admin",
+          "name": "管理者"
+        }
+      },
+      "settings": {
+        "fields": {
+          "properties": {
+            "顧客コード": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "顧客コード",
+              "label": "顧客コード",
+              "noLabel": false,
+              "required": true,
+              "unique": true,
+              "maxLength": "10"
+            },
+            "顧客名": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "顧客名",
+              "label": "顧客名",
+              "noLabel": false,
+              "required": true,
+              "unique": false
+            },
+            "業種": {
+              "type": "DROP_DOWN",
+              "code": "業種",
+              "label": "業種",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "options": {
+                "製造": {
+                  "label": "製造",
+                  "index": "0"
+                },
+                "流通": {
+                  "label": "流通",
+                  "index": "1"
+                },
+                "金融": {
+                  "label": "金融",
+                  "index": "2"
+                },
+                "公共": {
+                  "label": "公共",
+                  "index": "3"
+                },
+                "その他": {
+                  "label": "その他",
+                  "index": "4"
+                }
+              },
+              "defaultValue": "その他"
+            },
+            "営業担当": {
+              "type": "USER_SELECT",
+              "code": "営業担当",
+              "label": "営業担当",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "entities": []
+            },
+            "取引状況": {
+              "type": "RADIO_BUTTON",
+              "code": "取引状況",
+              "label": "取引状況",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "options": {
+                "取引中": {
+                  "label": "取引中",
+                  "index": "0"
+                },
+                "休止": {
+                  "label": "休止",
+                  "index": "1"
+                },
+                "終了": {
+                  "label": "終了",
+                  "index": "2"
+                }
+              },
+              "defaultValue": "取引中"
+            },
+            "メモ": {
+              "type": "MULTI_LINE_TEXT",
+              "code": "メモ",
+              "label": "メモ",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "レコード番号": {
+              "type": "RECORD_NUMBER",
+              "code": "レコード番号",
+              "label": "レコード番号",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          "revision": "12"
+        },
+        "layout": {
+          "layout": [
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "顧客コード",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "200"
+                  }
+                },
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "顧客名",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "400"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "DROP_DOWN",
+                  "code": "業種",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "200"
+                  }
+                },
+                {
+                  "type": "USER_SELECT",
+                  "code": "営業担当",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "200"
+                  }
+                },
+                {
+                  "type": "RADIO_BUTTON",
+                  "code": "取引状況",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "250"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "MULTI_LINE_TEXT",
+                  "code": "メモ",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "700",
+                    "innerHeight": "120"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "views": {
+          "views": {
+            "一覧": {
+              "index": "0",
+              "type": "LIST",
+              "name": "一覧",
+              "id": "101",
+              "fields": [
+                "顧客コード",
+                "顧客名",
+                "業種",
+                "営業担当",
+                "取引状況"
+              ],
+              "filterCond": "取引状況 in (\"取引中\")",
+              "sort": "顧客コード asc"
+            }
+          }
+        },
+        "process": {
+          "enable": false,
+          "states": {},
+          "actions": []
+        },
+        "customization": {
+          "scope": "ALL",
+          "desktop": {
+            "js": [],
+            "css": []
+          },
+          "mobile": {
+            "js": []
+          }
+        },
+        "plugins": {
+          "plugins": []
+        },
+        "notifications": {
+          "general": {
+            "notifications": [],
+            "notifyToCommenter": false
+          }
+        },
+        "actions": {
+          "actions": {}
+        },
+        "errors": {
+          "permissions": "CB_NO02: 権限がありません。（アプリ管理権限が必要）"
+        }
+      },
+      "investigation": {
+        "purpose": "顧客の基本情報を一元管理するマスタ",
+        "recordUnit": "顧客1社＝1レコード",
+        "users": [
+          "営業",
+          "SE"
+        ],
+        "status": "confirmed",
+        "evidence": [
+          {
+            "type": "hearing",
+            "label": "2026-12 現場ヒアリング"
+          }
+        ],
+        "fields": {
+          "顧客コード": {
+            "status": "confirmed",
+            "meaning": "基幹システムの顧客コードと同一"
+          },
+          "業種": {
+            "status": "inferred",
+            "meaning": "提案の業種別集計に使う？"
+          }
+        }
+      }
+    },
+    {
+      "app": {
+        "appId": "10",
+        "code": "DEAL",
+        "name": "案件管理",
+        "description": "商談〜受注〜プロジェクト管理",
+        "createdAt": "2023-05-10T00:00:00Z",
+        "creator": {
+          "code": "admin",
+          "name": "管理者"
+        }
+      },
+      "settings": {
+        "fields": {
+          "properties": {
+            "案件番号": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "案件番号",
+              "label": "案件番号",
+              "noLabel": false,
+              "required": true,
+              "unique": true
+            },
+            "案件名": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "案件名",
+              "label": "案件名",
+              "noLabel": false,
+              "required": true,
+              "unique": false
+            },
+            "顧客コード": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "顧客コード",
+              "label": "顧客コード",
+              "noLabel": false,
+              "required": true,
+              "unique": false,
+              "lookup": {
+                "relatedApp": {
+                  "app": "5",
+                  "code": "CUST"
+                },
+                "relatedKeyField": "顧客コード",
+                "fieldMappings": [
+                  {
+                    "field": "顧客名",
+                    "relatedField": "顧客名"
+                  },
+                  {
+                    "field": "業種",
+                    "relatedField": "業種"
+                  }
+                ],
+                "lookupPickerFields": [
+                  "顧客コード",
+                  "顧客名"
+                ],
+                "filterCond": "取引状況 in (\"取引中\")",
+                "sort": "顧客コード asc"
+              }
+            },
+            "顧客名": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "顧客名",
+              "label": "顧客名",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "業種": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "業種",
+              "label": "業種",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "受注金額": {
+              "type": "NUMBER",
+              "code": "受注金額",
+              "label": "受注金額",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "digit": true,
+              "displayScale": "0",
+              "unit": "円",
+              "unitPosition": "AFTER"
+            },
+            "原価": {
+              "type": "NUMBER",
+              "code": "原価",
+              "label": "原価",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "digit": true,
+              "unit": "円",
+              "unitPosition": "AFTER"
+            },
+            "粗利": {
+              "type": "CALC",
+              "code": "粗利",
+              "label": "粗利",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "expression": "受注金額-原価",
+              "format": "NUMBER_DIGIT",
+              "displayScale": "0"
+            },
+            "粗利率": {
+              "type": "CALC",
+              "code": "粗利率",
+              "label": "粗利率(%)",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "expression": "IF(受注金額=0,0,ROUND(粗利/受注金額*100,1))",
+              "format": "NUMBER",
+              "displayScale": "1"
+            },
+            "開始予定日": {
+              "type": "DATE",
+              "code": "開始予定日",
+              "label": "開始予定日",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "終了予定日": {
+              "type": "DATE",
+              "code": "終了予定日",
+              "label": "終了予定日",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "フェーズ": {
+              "type": "DROP_DOWN",
+              "code": "フェーズ",
+              "label": "フェーズ",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "options": {
+                "商談": {
+                  "label": "商談",
+                  "index": "0"
+                },
+                "見積": {
+                  "label": "見積",
+                  "index": "1"
+                },
+                "受注": {
+                  "label": "受注",
+                  "index": "2"
+                },
+                "進行中": {
+                  "label": "進行中",
+                  "index": "3"
+                },
+                "完了": {
+                  "label": "完了",
+                  "index": "4"
+                },
+                "失注": {
+                  "label": "失注",
+                  "index": "5"
+                }
+              }
+            },
+            "稼働状態": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "稼働状態",
+              "label": "稼働状態（自動判定）",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "expression": "IF(OR(フェーズ=\"受注\",フェーズ=\"進行中\"),\"Active\",\"InActive\")"
+            },
+            "担当PM": {
+              "type": "USER_SELECT",
+              "code": "担当PM",
+              "label": "担当PM",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "entities": []
+            },
+            "工数一覧": {
+              "type": "REFERENCE_TABLE",
+              "code": "工数一覧",
+              "label": "工数一覧",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "referenceTable": {
+                "relatedApp": {
+                  "app": "20",
+                  "code": "WORKLOG"
+                },
+                "condition": {
+                  "field": "案件番号",
+                  "relatedField": "案件番号"
+                },
+                "filterCond": "",
+                "displayFields": [
+                  "作業日",
+                  "担当者",
+                  "合計時間"
+                ],
+                "sort": "作業日 desc",
+                "size": "10"
+              }
+            },
+            "見積明細": {
+              "type": "SUBTABLE",
+              "code": "見積明細",
+              "label": "見積明細",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "fields": {
+                "品名": {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "品名",
+                  "label": "品名",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false
+                },
+                "数量": {
+                  "type": "NUMBER",
+                  "code": "数量",
+                  "label": "数量",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false
+                },
+                "単価": {
+                  "type": "NUMBER",
+                  "code": "単価",
+                  "label": "単価",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false
+                },
+                "金額": {
+                  "type": "CALC",
+                  "code": "金額",
+                  "label": "金額",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "expression": "数量*単価"
+                }
+              }
+            },
+            "旧管理コード": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "旧管理コード",
+              "label": "旧管理コード",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "ステータス": {
+              "type": "STATUS",
+              "code": "ステータス",
+              "label": "ステータス",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "作業者": {
+              "type": "STATUS_ASSIGNEE",
+              "code": "作業者",
+              "label": "作業者",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "レコード番号": {
+              "type": "RECORD_NUMBER",
+              "code": "レコード番号",
+              "label": "レコード番号",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          "revision": "58"
+        },
+        "layout": {
+          "layout": [
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "案件番号",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "200"
+                  }
+                },
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "案件名",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "450"
+                  }
+                },
+                {
+                  "type": "DROP_DOWN",
+                  "code": "フェーズ",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "150"
+                  }
+                },
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "稼働状態",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "GROUP",
+              "code": "顧客情報",
+              "openGroup": true,
+              "layout": [
+                {
+                  "type": "ROW",
+                  "fields": [
+                    {
+                      "type": "SINGLE_LINE_TEXT",
+                      "code": "顧客コード",
+                      "label": "",
+                      "noLabel": false,
+                      "required": false,
+                      "unique": false,
+                      "size": {
+                        "width": "200"
+                      }
+                    },
+                    {
+                      "type": "SINGLE_LINE_TEXT",
+                      "code": "顧客名",
+                      "label": "",
+                      "noLabel": false,
+                      "required": false,
+                      "unique": false,
+                      "size": {
+                        "width": "300"
+                      }
+                    },
+                    {
+                      "type": "SINGLE_LINE_TEXT",
+                      "code": "業種",
+                      "label": "",
+                      "noLabel": false,
+                      "required": false,
+                      "unique": false,
+                      "size": {
+                        "width": "150"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "LABEL",
+                  "label": "<b>金額</b>",
+                  "size": {
+                    "width": "100"
+                  }
+                },
+                {
+                  "type": "HR",
+                  "size": {
+                    "width": "600"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "NUMBER",
+                  "code": "受注金額",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                },
+                {
+                  "type": "NUMBER",
+                  "code": "原価",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                },
+                {
+                  "type": "CALC",
+                  "code": "粗利",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                },
+                {
+                  "type": "CALC",
+                  "code": "粗利率",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "120"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "DATE",
+                  "code": "開始予定日",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                },
+                {
+                  "type": "DATE",
+                  "code": "終了予定日",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                },
+                {
+                  "type": "USER_SELECT",
+                  "code": "担当PM",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "220"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SUBTABLE",
+              "code": "見積明細",
+              "fields": [
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "品名",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "260"
+                  }
+                },
+                {
+                  "type": "NUMBER",
+                  "code": "数量",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "80"
+                  }
+                },
+                {
+                  "type": "NUMBER",
+                  "code": "単価",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "120"
+                  }
+                },
+                {
+                  "type": "CALC",
+                  "code": "金額",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "140"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "REFERENCE_TABLE",
+                  "code": "工数一覧",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "700"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "views": {
+          "views": {
+            "進行中案件": {
+              "index": "0",
+              "type": "LIST",
+              "name": "進行中案件",
+              "id": "201",
+              "fields": [
+                "案件番号",
+                "案件名",
+                "顧客名",
+                "フェーズ",
+                "受注金額",
+                "担当PM"
+              ],
+              "filterCond": "稼働状態 in (\"Active\")",
+              "sort": "終了予定日 asc"
+            },
+            "すべて": {
+              "index": "1",
+              "type": "LIST",
+              "name": "すべて",
+              "id": "202",
+              "fields": [
+                "案件番号",
+                "案件名",
+                "顧客名",
+                "フェーズ",
+                "粗利率"
+              ],
+              "filterCond": "",
+              "sort": "レコード番号 desc"
+            }
+          }
+        },
+        "process": {
+          "enable": true,
+          "states": {
+            "未着手": {
+              "name": "未着手",
+              "index": "0",
+              "assignee": {
+                "type": "ONE",
+                "entities": [
+                  {
+                    "entity": {
+                      "type": "FIELD_ENTITY",
+                      "code": "作成者"
+                    },
+                    "includeSubs": false
+                  }
+                ]
+              }
+            },
+            "社内承認待ち": {
+              "name": "社内承認待ち",
+              "index": "1",
+              "assignee": {
+                "type": "ONE",
+                "entities": [
+                  {
+                    "entity": {
+                      "type": "GROUP",
+                      "code": "営業部長"
+                    },
+                    "includeSubs": false
+                  }
+                ]
+              }
+            },
+            "進行中": {
+              "name": "進行中",
+              "index": "2",
+              "assignee": {
+                "type": "ONE",
+                "entities": [
+                  {
+                    "entity": {
+                      "type": "FIELD_ENTITY",
+                      "code": "担当PM"
+                    },
+                    "includeSubs": false
+                  }
+                ]
+              }
+            },
+            "完了": {
+              "name": "完了",
+              "index": "3",
+              "assignee": {
+                "type": "ONE",
+                "entities": []
+              }
+            }
+          },
+          "actions": [
+            {
+              "name": "承認申請",
+              "from": "未着手",
+              "to": "社内承認待ち",
+              "filterCond": "受注金額 > 0"
+            },
+            {
+              "name": "承認",
+              "from": "社内承認待ち",
+              "to": "進行中",
+              "filterCond": ""
+            },
+            {
+              "name": "差し戻し",
+              "from": "社内承認待ち",
+              "to": "未着手",
+              "filterCond": ""
+            },
+            {
+              "name": "完了にする",
+              "from": "進行中",
+              "to": "完了",
+              "filterCond": ""
+            }
+          ],
+          "revision": "7"
+        },
+        "permissions": {
+          "app": {
+            "rights": [
+              {
+                "entity": {
+                  "type": "GROUP",
+                  "code": "everyone"
+                },
+                "includeSubs": false,
+                "appEditable": false,
+                "recordViewable": true,
+                "recordAddable": true,
+                "recordEditable": true,
+                "recordDeletable": false,
+                "recordImportable": false,
+                "recordExportable": false
+              },
+              {
+                "entity": {
+                  "type": "GROUP",
+                  "code": "営業部長"
+                },
+                "includeSubs": false,
+                "appEditable": true,
+                "recordViewable": true,
+                "recordAddable": true,
+                "recordEditable": true,
+                "recordDeletable": true,
+                "recordImportable": true,
+                "recordExportable": true
+              }
+            ]
+          },
+          "record": {
+            "rights": [
+              {
+                "filterCond": "担当PM in (LOGINUSER())",
+                "entities": [
+                  {
+                    "entity": {
+                      "type": "GROUP",
+                      "code": "everyone"
+                    },
+                    "viewable": true,
+                    "editable": true,
+                    "deletable": false,
+                    "includeSubs": false
+                  }
+                ]
+              }
+            ]
+          },
+          "field": {
+            "rights": [
+              {
+                "code": "原価",
+                "entities": [
+                  {
+                    "accessibility": "NONE",
+                    "entity": {
+                      "type": "GROUP",
+                      "code": "everyone"
+                    },
+                    "includeSubs": false
+                  },
+                  {
+                    "accessibility": "WRITE",
+                    "entity": {
+                      "type": "GROUP",
+                      "code": "営業部長"
+                    },
+                    "includeSubs": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "customization": {
+          "scope": "ALL",
+          "desktop": {
+            "js": [
+              {
+                "type": "FILE",
+                "file": {
+                  "fileKey": "20201101abc",
+                  "name": "deal-validate.js",
+                  "contentType": "text/javascript",
+                  "size": "3201"
+                }
+              },
+              {
+                "type": "URL",
+                "url": "https://cdn.example-vendor.com/lib/xlsx.full.min.js"
+              }
+            ],
+            "css": [
+              {
+                "type": "FILE",
+                "file": {
+                  "name": "deal.css",
+                  "fileKey": "20201101def"
+                }
+              }
+            ]
+          },
+          "mobile": {
+            "js": [],
+            "css": []
+          }
+        },
+        "plugins": {
+          "plugins": [
+            {
+              "id": "abcdefghijklmnopabcdefghijklmnop",
+              "name": "カレンダープラグイン",
+              "enabled": true
+            }
+          ]
+        },
+        "notifications": {
+          "general": {
+            "notifications": [
+              {
+                "entity": {
+                  "type": "FIELD_ENTITY",
+                  "code": "担当PM"
+                },
+                "includeSubs": false,
+                "recordAdded": true,
+                "recordEdited": false,
+                "commentAdded": true,
+                "statusChanged": true,
+                "fileImported": false
+              }
+            ],
+            "notifyToCommenter": true
+          },
+          "perRecord": {
+            "notifications": [
+              {
+                "filterCond": "終了予定日 < TODAY() and フェーズ in (\"進行中\")",
+                "title": "終了予定日超過",
+                "targets": [
+                  {
+                    "entity": {
+                      "type": "FIELD_ENTITY",
+                      "code": "担当PM"
+                    },
+                    "includeSubs": false
+                  }
+                ]
+              }
+            ]
+          },
+          "reminder": {
+            "notifications": [],
+            "timezone": "Asia/Tokyo"
+          }
+        },
+        "actions": {
+          "actions": {
+            "工数を登録": {
+              "name": "工数を登録",
+              "id": "1",
+              "index": "0",
+              "destApp": {
+                "app": "20",
+                "code": "WORKLOG"
+              },
+              "mappings": [
+                {
+                  "srcType": "FIELD",
+                  "srcField": "案件番号",
+                  "destField": "案件番号"
+                },
+                {
+                  "srcType": "FIELD",
+                  "srcField": "案件名",
+                  "destField": "案件名"
+                }
+              ],
+              "entities": [],
+              "filterCond": "稼働状態 in (\"Active\")"
+            },
+            "請求依頼": {
+              "name": "請求依頼",
+              "id": "2",
+              "index": "1",
+              "destApp": {
+                "app": "99",
+                "code": ""
+              },
+              "mappings": [
+                {
+                  "srcType": "FIELD",
+                  "srcField": "案件番号",
+                  "destField": "案件番号"
+                }
+              ],
+              "entities": [],
+              "filterCond": "フェーズ in (\"完了\")"
+            }
+          }
+        }
+      },
+      "investigation": {
+        "purpose": "商談から受注・プロジェクト遂行までの案件単位の管理",
+        "recordUnit": "案件1件＝1レコード",
+        "users": [
+          "営業",
+          "PM",
+          "営業部長"
+        ],
+        "status": "inferred",
+        "processMeaning": "社内承認（営業部長）を経て受注確定→PM進行管理。承認基準は未確認",
+        "fields": {
+          "稼働状態": {
+            "status": "inferred",
+            "meaning": "フェーズから自動判定する案件の稼働/非稼働。集計や権限に使われているかは未確認"
+          },
+          "粗利率": {
+            "status": "confirmed",
+            "meaning": "粗利/受注金額。営業会議で参照",
+            "evidence": [
+              {
+                "type": "hearing",
+                "label": "営業部長ヒアリング"
+              }
+            ]
+          },
+          "旧管理コード": {
+            "status": "check",
+            "note": "旧システム由来？使われているか不明"
+          }
+        },
+        "issues": [
+          {
+            "category": "logic",
+            "priority": "high",
+            "status": "check",
+            "target": "稼働状態",
+            "fact": "稼働状態はフェーズから自動計算されているが、業務上のライフサイクル判断に使われているかは不明",
+            "question": "Active/InActive を権限・通知・集計で参照している箇所はあるか"
+          }
+        ]
+      }
+    },
+    {
+      "app": {
+        "appId": "20",
+        "code": "WORKLOG",
+        "name": "SE工数管理日報",
+        "description": "SEの作業時間を日次で記録",
+        "createdAt": "2023-06-01T00:00:00Z"
+      },
+      "settings": {
+        "fields": {
+          "properties": {
+            "作業日": {
+              "type": "DATE",
+              "code": "作業日",
+              "label": "作業日",
+              "noLabel": false,
+              "required": true,
+              "unique": false,
+              "defaultValue": "TODAY"
+            },
+            "担当者": {
+              "type": "USER_SELECT",
+              "code": "担当者",
+              "label": "担当者",
+              "noLabel": false,
+              "required": true,
+              "unique": false,
+              "entities": [
+                {
+                  "type": "USER",
+                  "code": "LOGINUSER()"
+                }
+              ]
+            },
+            "案件番号": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "案件番号",
+              "label": "案件番号",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "lookup": {
+                "relatedApp": {
+                  "app": "10",
+                  "code": "DEAL"
+                },
+                "relatedKeyField": "案件番号",
+                "fieldMappings": [
+                  {
+                    "field": "案件名",
+                    "relatedField": "案件名"
+                  }
+                ],
+                "lookupPickerFields": [
+                  "案件番号",
+                  "案件名"
+                ],
+                "filterCond": "稼働状態 in (\"Active\")",
+                "sort": ""
+              }
+            },
+            "案件名": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "案件名",
+              "label": "案件名",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            },
+            "作業明細": {
+              "type": "SUBTABLE",
+              "code": "作業明細",
+              "label": "作業明細",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "fields": {
+                "作業区分": {
+                  "type": "DROP_DOWN",
+                  "code": "作業区分",
+                  "label": "作業区分",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "options": {
+                    "設計": {
+                      "label": "設計",
+                      "index": "0"
+                    },
+                    "開発": {
+                      "label": "開発",
+                      "index": "1"
+                    },
+                    "テスト": {
+                      "label": "テスト",
+                      "index": "2"
+                    },
+                    "会議": {
+                      "label": "会議",
+                      "index": "3"
+                    },
+                    "その他": {
+                      "label": "その他",
+                      "index": "4"
+                    }
+                  }
+                },
+                "開始時刻": {
+                  "type": "TIME",
+                  "code": "開始時刻",
+                  "label": "開始",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false
+                },
+                "終了時刻": {
+                  "type": "TIME",
+                  "code": "終了時刻",
+                  "label": "終了",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false
+                },
+                "作業時間": {
+                  "type": "CALC",
+                  "code": "作業時間",
+                  "label": "作業時間(h)",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "expression": "(終了時刻-開始時刻)/3600000",
+                  "format": "NUMBER",
+                  "displayScale": "2"
+                },
+                "作業内容": {
+                  "type": "MULTI_LINE_TEXT",
+                  "code": "作業内容",
+                  "label": "作業内容",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false
+                }
+              }
+            },
+            "合計時間": {
+              "type": "CALC",
+              "code": "合計時間",
+              "label": "合計時間(h)",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "expression": "SUM(作業時間)",
+              "format": "NUMBER",
+              "displayScale": "2"
+            },
+            "超過チェック": {
+              "type": "SINGLE_LINE_TEXT",
+              "code": "超過チェック",
+              "label": "長時間チェック",
+              "noLabel": false,
+              "required": false,
+              "unique": false,
+              "expression": "IF(合計時間>10,\"要確認\",\"OK\")"
+            },
+            "備考": {
+              "type": "MULTI_LINE_TEXT",
+              "code": "備考",
+              "label": "備考",
+              "noLabel": false,
+              "required": false,
+              "unique": false
+            }
+          },
+          "revision": "31"
+        },
+        "layout": {
+          "layout": [
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "DATE",
+                  "code": "作業日",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "160"
+                  }
+                },
+                {
+                  "type": "USER_SELECT",
+                  "code": "担当者",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "220"
+                  }
+                },
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "案件番号",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "180"
+                  }
+                },
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "案件名",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "300"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SUBTABLE",
+              "code": "作業明細",
+              "fields": [
+                {
+                  "type": "DROP_DOWN",
+                  "code": "作業区分",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "120"
+                  }
+                },
+                {
+                  "type": "TIME",
+                  "code": "開始時刻",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "100"
+                  }
+                },
+                {
+                  "type": "TIME",
+                  "code": "終了時刻",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "100"
+                  }
+                },
+                {
+                  "type": "CALC",
+                  "code": "作業時間",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "100"
+                  }
+                },
+                {
+                  "type": "MULTI_LINE_TEXT",
+                  "code": "作業内容",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "360"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ROW",
+              "fields": [
+                {
+                  "type": "CALC",
+                  "code": "合計時間",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "160"
+                  }
+                },
+                {
+                  "type": "SINGLE_LINE_TEXT",
+                  "code": "超過チェック",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "160"
+                  }
+                },
+                {
+                  "type": "MULTI_LINE_TEXT",
+                  "code": "備考",
+                  "label": "",
+                  "noLabel": false,
+                  "required": false,
+                  "unique": false,
+                  "size": {
+                    "width": "400"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "views": {
+          "views": {
+            "自分の日報": {
+              "index": "0",
+              "type": "LIST",
+              "name": "自分の日報",
+              "id": "301",
+              "fields": [
+                "作業日",
+                "案件番号",
+                "案件名",
+                "合計時間"
+              ],
+              "filterCond": "担当者 in (LOGINUSER())",
+              "sort": "作業日 desc"
+            },
+            "月次カレンダー": {
+              "index": "1",
+              "type": "CALENDAR",
+              "name": "月次カレンダー",
+              "id": "302",
+              "date": "作業日",
+              "title": "案件名",
+              "filterCond": "",
+              "pager": false
+            }
+          }
+        },
+        "process": {
+          "enable": false,
+          "states": {},
+          "actions": []
+        },
+        "permissions": {
+          "app": {
+            "rights": [
+              {
+                "entity": {
+                  "type": "GROUP",
+                  "code": "everyone"
+                },
+                "includeSubs": false,
+                "appEditable": false,
+                "recordViewable": true,
+                "recordAddable": true,
+                "recordEditable": true,
+                "recordDeletable": false,
+                "recordImportable": false,
+                "recordExportable": false
+              }
+            ]
+          },
+          "record": {
+            "rights": []
+          },
+          "field": {
+            "rights": []
+          }
+        },
+        "customization": {
+          "scope": "ALL",
+          "desktop": {
+            "js": [
+              {
+                "type": "FILE",
+                "file": {
+                  "name": "worklog-total.js",
+                  "fileKey": "20210101aaa"
+                }
+              }
+            ],
+            "css": []
+          },
+          "mobile": {
+            "js": [],
+            "css": []
+          }
+        },
+        "plugins": {
+          "plugins": []
+        },
+        "notifications": {
+          "general": {
+            "notifications": [],
+            "notifyToCommenter": false
+          },
+          "perRecord": {
+            "notifications": []
+          },
+          "reminder": {
+            "notifications": [],
+            "timezone": "Asia/Tokyo"
+          }
+        },
+        "actions": {
+          "actions": {}
+        }
+      },
+      "investigation": {
+        "purpose": "SEが日次で作業時間を案件別に記録する",
+        "recordUnit": "担当者×作業日（1日1レコード、明細に複数作業）",
+        "users": [
+          "SE"
+        ],
+        "status": "confirmed",
+        "evidence": [
+          {
+            "type": "screenshot",
+            "label": "SE工数管理日報_画面スクショ"
+          }
+        ],
+        "customization": [
+          {
+            "target": "worklog-total.js",
+            "summary": "（未確認）合計時間の補正を行っている可能性"
+          }
+        ],
+        "fields": {
+          "作業時間": {
+            "status": "confirmed",
+            "meaning": "終了-開始。日付またぐ勤務は想定外か要確認"
+          },
+          "超過チェック": {
+            "status": "inferred"
+          }
+        },
+        "issues": [
+          {
+            "category": "logic",
+            "priority": "medium",
+            "status": "check",
+            "target": "作業時間",
+            "fact": "作業時間は 終了-開始 で計算される",
+            "question": "日付をまたぐ勤務・休憩時間の控除を想定しているか"
+          }
+        ]
+      }
+    }
+  ]
+}

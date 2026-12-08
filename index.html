@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kintone 現行アプリ調査レポート</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+<header class="topbar">
+  <h1>kintone 現行アプリ調査レポート</h1>
+  <div class="tools">
+    <input id="q" type="search" placeholder="キーワード検索（表の行を絞り込み）" aria-label="キーワード検索">
+    <span id="q-count" class="muted small"></span>
+    <button id="pick" type="button">JSONを開く</button>
+    <button id="csv-fields" class="needs-data" type="button" title="表示中のアプリ（全体表示時は全アプリ）">フィールドCSV</button>
+    <button id="csv-issues" class="needs-data" type="button">論点CSV</button>
+    <button id="csv-rel" class="needs-data" type="button">関係CSV</button>
+    <button id="print" class="needs-data" type="button">印刷 / PDF保存</button>
+    <button id="clear" class="needs-data" type="button">クリア</button>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" multiple hidden>
+</header>
+
+<div class="layout">
+  <nav id="nav" class="nav" aria-label="アプリ一覧"></nav>
+  <main class="main">
+    <div id="errors" class="errors" role="alert" hidden></div>
+
+    <section id="empty" class="empty">
+      <div id="dropzone" class="dropzone">
+        <p class="dz-title">kintone設定のJSONをここにドラッグ＆ドロップ</p>
+        <p class="muted">複数ファイル可（同じアプリIDは統合します）。JSONはブラウザ内だけで処理され、外部送信しません。</p>
+        <p><button id="pick2" type="button" class="primary">ファイルを選択</button> <button id="sample2" type="button">サンプルを表示</button></p>
+      </div>
+      <details class="paste"><summary>JSONを貼り付けて読み込む</summary>
+        <textarea id="paste" rows="8" placeholder='{"apps":[ ... ]}'></textarea>
+        <p><button id="paste-btn" type="button">読み込む</button></p>
+      </details>
+      <div class="help">
+        <h3>想定する入力</h3>
+        <ul>
+          <li><code>{ "apps": [ { "app": {id,name}, "settings": { fields, layout, views, process, permissions, plugins, customization, notifications, actions }, "investigation": {…} } ] }</code></li>
+          <li>kintone REST APIのレスポンス（<code>properties</code> / <code>layout</code> / <code>views</code> / <code>states, actions</code> / <code>rights</code> など）を1アプリ分まとめたオブジェクト、またはその配列</li>
+          <li><b>キーが無いセクションは「取得できず」</b>と表示します（「設定なし」とは区別）。API取得の失敗は <code>errors: { セクション名: "メッセージ" }</code> でも渡せます。</li>
+          <li>人が確認した内容は <code>investigation</code>（目的・フィールドの意味・証跡・論点）に記入すると、確認済み／推定／要確認が色分けされます。</li>
+        </ul>
+        <p class="muted small">詳細は README.md を参照してください。</p>
+      </div>
+    </section>
+
+    <div id="report-area" hidden>
+      <div class="legend-st small">状態の凡例：
+        <span class="badge st-confirmed">確認済み</span><span class="badge st-inferred">推定</span><span class="badge st-check">要確認</span><span class="badge st-unsurveyed">未調査</span><span class="badge st-notfetched">取得できず</span><span class="badge st-none">設定なし</span>
+      </div>
+      <div id="report"></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/export.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
